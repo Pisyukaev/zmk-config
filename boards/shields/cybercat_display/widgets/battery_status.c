@@ -9,6 +9,7 @@
 LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 
 #include <zmk/battery.h>
+#include <zmk/ble.h>
 #include <zmk/display.h>
 #include <zmk/event_manager.h>
 #include <zmk/events/battery_state_changed.h>
@@ -127,6 +128,7 @@ static struct battery_state peripheral_battery_status_get_state(const zmk_event_
     };
 }
 
+#if IS_ENABLED(CONFIG_ZMK_CYBERCAT_DONGLE_BATTERY)
 static struct battery_state central_battery_status_get_state(const zmk_event_t *eh) {
     const struct zmk_battery_state_changed *ev = as_zmk_battery_state_changed(eh);
     return (struct battery_state){
@@ -139,12 +141,21 @@ static struct battery_state central_battery_status_get_state(const zmk_event_t *
 #endif
     };
 }
+#endif
 
 static struct battery_state battery_status_get_state(const zmk_event_t *eh) {
     if (eh != NULL && as_zmk_peripheral_battery_state_changed(eh) != NULL) {
         return peripheral_battery_status_get_state(eh);
     }
+#if IS_ENABLED(CONFIG_ZMK_CYBERCAT_DONGLE_BATTERY)
     return central_battery_status_get_state(eh);
+#else
+    return (struct battery_state){
+        .source = 0xFF,
+        .level = 0,
+        .usb_present = false,
+    };
+#endif
 }
 
 ZMK_DISPLAY_WIDGET_LISTENER(widget_dongle_battery_status, struct battery_state,
