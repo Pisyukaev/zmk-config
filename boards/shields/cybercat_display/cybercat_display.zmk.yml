@@ -1,0 +1,7 @@
+file_format: "1"
+id: cybercat_display
+name: CyberCat Dongle Display
+type: shield
+requires: [i2c_oled]
+features:
+  - display

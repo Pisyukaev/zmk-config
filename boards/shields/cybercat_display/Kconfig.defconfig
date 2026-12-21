@@ -1,0 +1,62 @@
+# Copyright (c) 2026 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+if SHIELD_CYBERCAT_DISPLAY
+
+choice ZMK_DISPLAY_STATUS_SCREEN
+    default ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+endchoice
+
+config ZMK_DISPLAY_STATUS_SCREEN_CUSTOM
+    select LV_USE_LABEL
+    select LV_USE_IMAGE
+    select LV_USE_LINE
+    select LV_USE_ANIMATION
+    select LV_FONT_UNSCII_8
+    imply ZMK_HID_INDICATORS
+
+config ZMK_CYBERCAT_DONGLE_BATTERY
+    bool "Show the battery level of the central dongle"
+    depends on BT && (!ZMK_SPLIT_BLE || ZMK_SPLIT_ROLE_CENTRAL)
+    default n
+
+config ZMK_CYBERCAT_SWAP_PERIPHERALS
+    bool "Swap L and R labels for split peripherals"
+    default n
+
+config ZMK_CYBERCAT_MAC_MODIFIERS
+    bool "Use MacOS modifier order and labels (C O G S)"
+    default n
+
+config ZMK_CYBERCAT_SLEEP_TIMEOUT_MS
+    int "Idle timeout before CyberCat falls asleep (ms)"
+    default 12000
+
+config ZMK_CYBERCAT_LAYER_SCROLL_WIDTH
+    int "Width for layer name label (in pixels)"
+    default 70
+    help
+        Width in pixels for the layer name label. When the layer name
+        exceeds this width, it scrolls horizontally in a circular pattern.
+
+choice ZMK_DISPLAY_WORK_QUEUE
+    default ZMK_DISPLAY_WORK_QUEUE_DEDICATED
+endchoice
+
+config LV_Z_MEM_POOL_SIZE
+    default 16384
+
+config LV_Z_VDB_SIZE
+    default 100
+
+config LV_DPI_DEF
+    default 148
+
+config LV_Z_BITS_PER_PIXEL
+    default 1
+
+choice LV_COLOR_DEPTH
+    default LV_COLOR_DEPTH_1
+endchoice
+
+endif # SHIELD_CYBERCAT_DISPLAY
