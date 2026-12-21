@@ -1,7 +1,12 @@
 include:
   - board: mriya_left
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_SPLIT=y
   - board: mriya_right
-  - board: nice_nano_v2
+    cmake-args: -DCONFIG_ZMK_SPLIT=y
+  - board: nice_nano@2.0.0//zmk
+    shield: mriya_dongle dongle_display
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_SPLIT=y
+  - board: nice_nano@2.0.0//zmk
     shield: settings_reset
